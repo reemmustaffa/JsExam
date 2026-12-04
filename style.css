@@ -53,6 +53,7 @@
 .examContainer p{
     margin-bottom: 20px;
     color: #333;
+    text-align: left;
 }
 .examContainer ul{
     list-style: none;
@@ -85,5 +86,17 @@
 }
 .examControls #previousBtn,#submitBtn{
     display: none;
+}
+button:disabled {
+    background-color: gray;
+    color: white;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+.resultContainer{
+    display:none;
+    text-align: left;
+    margin-top: 20px;
+    color: #333;
 }
 /* End Exam */

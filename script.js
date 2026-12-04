@@ -4,11 +4,17 @@ let nameContainer=document.querySelector(".nameContainer");
 let examContainer=document.querySelector(".examContainer");
 let examQuestion=document.querySelector(".examQuestion");
 let options=document.querySelector(".options");
+let resultContainer=document.querySelector(".resultContainer");
+
+//buttons
+let previousBtn=document.getElementById("previousBtn");
+let nextBtn=document.getElementById("nextBtn");
+let submitBtn=document.getElementById("submitBtn");
 
 
 let currentQuestion=0;
 let data=[];
-
+let score=0;
 
 
 startExamBtn.addEventListener("click",function(){
@@ -27,7 +33,7 @@ async function fetchQuestions(){
     try{
         let response=await fetch("/json.json");
        data=await response.json();
-        console.log(data);
+        // console.log(data);
         getQuestion();
     }catch(error){
         console.error("Error fetching questions:", error);
@@ -38,6 +44,7 @@ async function fetchQuestions(){
 function getQuestion(){
     let question=data[currentQuestion];
      examQuestion.innerText=question.id+". "+question.question;
+     options.innerHTML="";
         for(let i=0;i<question.options.length;i++){
             let li=document.createElement("li");
             let opt=document.createElement("input");
@@ -50,4 +57,64 @@ function getQuestion(){
             li.appendChild(label);
             options.appendChild(li);
         }
+        if(currentQuestion>0){
+            previousBtn.style.display="inline-block";
+        }else{
+            previousBtn.style.display="none";
+        }
+        if(currentQuestion===data.length-1){
+            nextBtn.style.display="none";
+            submitBtn.style.display="inline-block";
+        }else{
+            nextBtn.style.display="inline-block";
+            submitBtn.style.display="none";
+        }
+}
+
+nextBtn.addEventListener("click",function(){
+    let selectedOption=document.querySelector('input[name="option"]:checked');
+    if(!selectedOption){
+        alert("Please select an option before proceeding to the next question.");
+        return;
+    }
+    if(selectedOption.value===data[currentQuestion].correctAnswer){
+        score++;
+        console.log("score is "+score);
+    }
+    if(currentQuestion<data.length-1){
+        currentQuestion++;
+
+        getQuestion();
+    }
+});
+
+previousBtn.addEventListener("click",function(){
+    if(currentQuestion>0){
+        currentQuestion--;
+        getQuestion();
+    }
+});
+
+submitBtn.addEventListener("click",function(){
+    let selectedOption=document.querySelector('input[name="option"]:checked');
+    if(!selectedOption){
+        alert("Please select an option before proceeding to the next question.");
+        return;
+    }
+    if(selectedOption.value===data[currentQuestion].correctAnswer){
+        score++;
+        console.log("score is "+score);
+    }
+    previousBtn.disabled=true;
+    submitBtn.disabled=true;
+
+    showResult();
+
+})
+
+function showResult(){
+    resultContainer.style.display="block";
+
+    resultContainer.innerText="you score is "+score+" out of "+data.length;
+
 }
