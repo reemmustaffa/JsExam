@@ -1,0 +1,53 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+ body{
+        background-color: #efefef;
+}
+.container {
+        margin: 100px auto;
+        width: 50%;
+        background-color: white;
+        text-align: center;
+        padding: 20px;
+        border-radius: 10px;
+ }
+.container h2{
+        margin-bottom: 20px;
+        color: #333;
+ }
+
+
+/* start name */
+ .nameContainer {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+ }
+
+ .nameContainer input {
+        padding: 10px;
+        width: 60%;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        outline: none;
+ }
+ .nameContainer button{
+    padding: 10px 20px;
+    background-color: #007BFF;
+    color:white;
+    outline: none;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+ }
+/* End name */
+
+/* start Exam */
+.examContainer{
+    display: none;
+}
+/* End Exam */
