@@ -1,0 +1,167 @@
+[
+  {
+    "id": 1,
+    "question": "Which keyword is used to declare a variable that can be reassigned?",
+    "options": [
+      "const",
+      "let",
+      "static",
+      "final"
+    ],
+    "correctAnswer": "let"
+  },
+  {
+    "id": 2,
+    "question": "What is the result of typeof null?",
+    "options": [
+      "null",
+      "undefined",
+      "object",
+      "number"
+    ],
+    "correctAnswer": "object"
+  },
+  {
+    "id": 3,
+    "question": "Which method converts a JSON string into a JavaScript object?",
+    "options": [
+      "JSON.stringify()",
+      "JSON.parse()",
+      "JSON.object()",
+      "JSON.convert()"
+    ],
+    "correctAnswer": "JSON.parse()"
+  },
+  {
+    "id": 4,
+    "question": "Which operator checks both value and type?",
+    "options": [
+      "==",
+      "=",
+      "===",
+      "!="
+    ],
+    "correctAnswer": "==="
+  },
+  {
+    "id": 5,
+    "question": "What does Array.isArray([]) return?",
+    "options": [
+      "true",
+      "false",
+      "undefined",
+      "null"
+    ],
+    "correctAnswer": "true"
+  },
+  {
+    "id": 6,
+    "question": "Which method adds an item to the end of an array?",
+    "options": [
+      "pop()",
+      "shift()",
+      "push()",
+      "unshift()"
+    ],
+    "correctAnswer": "push()"
+  },
+  {
+    "id": 7,
+    "question": "What is the result of 2 + '3'?",
+    "options": [
+      "5",
+      "23",
+      "NaN",
+      "undefined"
+    ],
+    "correctAnswer": "23"
+  },
+  {
+    "id": 8,
+    "question": "Which event fires when a user clicks an HTML element?",
+    "options": [
+      "change",
+      "mouseover",
+      "submit",
+      "click"
+    ],
+    "correctAnswer": "click"
+  },
+  {
+    "id": 9,
+    "question": "Which DOM method selects an element by its ID?",
+    "options": [
+      "document.querySelectorAll()",
+      "document.getElementById()",
+      "document.getElementsByClassName()",
+      "document.createElement()"
+    ],
+    "correctAnswer": "document.getElementById()"
+  },
+  {
+    "id": 10,
+    "question": "What does the === operator return when the value and type are equal?",
+    "options": [
+      "false",
+      "true",
+      "null",
+      "undefined"
+    ],
+    "correctAnswer": "true"
+  },
+  {
+    "id": 11,
+    "question": "Which array method creates a new array by transforming each element?",
+    "options": [
+      "forEach()",
+      "filter()",
+      "map()",
+      "find()"
+    ],
+    "correctAnswer": "map()"
+  },
+  {
+    "id": 12,
+    "question": "What does preventDefault() do in an event handler?",
+    "options": [
+      "Stops event bubbling",
+      "Prevents the browser's default action",
+      "Removes the event listener",
+      "Reloads the page"
+    ],
+    "correctAnswer": "Prevents the browser's default action"
+  },
+  {
+    "id": 13,
+    "question": "Which value represents an intentional absence of an object value?",
+    "options": [
+      "undefined",
+      "NaN",
+      "null",
+      "false"
+    ],
+    "correctAnswer": "null"
+  },
+  {
+    "id": 14,
+    "question": "What does addEventListener() do?",
+    "options": [
+      "Creates an HTML element",
+      "Attaches an event handler to an element",
+      "Changes CSS styles",
+      "Deletes an element"
+    ],
+    "correctAnswer": "Attaches an event handler to an element"
+  },
+  {
+    "id": 15,
+    "question": "What is the result of Boolean('')?",
+    "options": [
+      "true",
+      "false",
+      "null",
+      "undefined"
+    ],
+    "correctAnswer": "false"
+  }
+]
