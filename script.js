@@ -5,6 +5,7 @@ let examContainer=document.querySelector(".examContainer");
 let examQuestion=document.querySelector(".examQuestion");
 let options=document.querySelector(".options");
 let resultContainer=document.querySelector(".resultContainer");
+let timeLeft=document.getElementById("timeLeft");
 
 //buttons
 let previousBtn=document.getElementById("previousBtn");
@@ -15,6 +16,8 @@ let submitBtn=document.getElementById("submitBtn");
 let currentQuestion=0;
 let data=[];
 let score=0;
+let count=120;
+let timer = null;
 
 
 startExamBtn.addEventListener("click",function(){
@@ -35,6 +38,7 @@ async function fetchQuestions(){
        data=await response.json();
         // console.log(data);
         getQuestion();
+        startTimer();
     }catch(error){
         console.error("Error fetching questions:", error);
     }
@@ -42,6 +46,7 @@ async function fetchQuestions(){
 
 
 function getQuestion(){
+
     let question=data[currentQuestion];
      examQuestion.innerText=question.id+". "+question.question;
      options.innerHTML="";
@@ -113,8 +118,43 @@ submitBtn.addEventListener("click",function(){
 })
 
 function showResult(){
+    clearInterval(timer);
+    timer = null;
     resultContainer.style.display="block";
+     previousBtn.style.display = "none";
+    nextBtn.style.display = "none";
+    submitBtn.style.display = "none";
+    let percentage = Math.round((score / data.length) * 100);
 
-    resultContainer.innerText="you score is "+score+" out of "+data.length;
+    resultContainer.innerText="you score is "+score+" out of "+data.length+" ("+percentage+"%)";
 
+}
+
+function startTimer() {
+
+    if (timer !== null) return;
+
+    timer = setInterval(function () {
+
+        let minutes = Math.floor(count / 60);
+        let seconds = count % 60;
+
+        timeLeft.innerText = String(minutes).padStart(2, "0") + ":" + String(seconds).padStart(2, "0");
+
+        count--;
+
+        if (count < 0) {
+            clearInterval(timer);
+            timer = null;
+
+            count = 0;
+            timeLeft.innerText = "0:00";
+              previousBtn.disabled=true;
+              submitBtn.disabled=true;
+
+            alert("Time is up!");
+            showResult();
+        }
+
+    }, 1000);
 }

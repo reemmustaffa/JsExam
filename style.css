@@ -69,6 +69,10 @@
     align-items: center;
     gap: 10px;
 }
+.examContainer .time{
+    color:red;
+    font-weight: bold;
+}
 .examControls{
     margin-top: 20px;
     display: flex;
